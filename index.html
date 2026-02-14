@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Zyna 💖</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Segoe UI', cursive;
+        overflow: hidden;
+        text-align: center;
+        height: 100vh;
+    }
+
+    h1 {
+        margin-top: 80px;
+        font-size: 3em;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    #message {
+        font-size: 1.5em;
+        color: white;
+        margin-top: 20px;
+        opacity: 0;
+        transition: opacity 1s;
+    }
+
+    .buttons {
+        margin-top: 40px;
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        font-size: 1.5em;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: white;
+        box-shadow: 0 0 15px rgba(255,77,109,0.7);
+    }
+
+    #yes:hover {
+        transform: scale(1.1);
+    }
+
+    #no {
+        background-color: #444;
+        color: white;
+        position: absolute;
+        left: 60%;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 24px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 28px;
+        animation: float 8s linear infinite;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine, Zyna? 💖</h1>
+
+<div id="message">
+    You just made me the happiest person alive. 🌹<br>
+    I promise to make you smile, laugh, and feel loved every single day. 💕
+</div>
+
+<div class="buttons">
+    <button id="yes">YES 💘</button>
+    <button id="no">NO</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+
+// Make NO button run away
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// YES button action
+yesBtn.addEventListener("click", () => {
+    message.style.opacity = 1;
+    createHearts(50);
+});
+
+// Floating hearts
+function createHearts(num) {
+    for (let i = 0; i < num; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+
+// Floating flowers
+setInterval(() => {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 8000);
+}, 800);
+</script>
+
+</body>
+</html>
